@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="ARISE — Submission Pitch Deck: Solo Leveling inspired, Hinglish voice-first AI gym coach for India.">
+  <title>ARISE — Submission Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="deck.css">
+  <script defer src="deck.js"></script>
+</head>
+<body>
+  <div class="deck-bg" aria-hidden="true">
+    <div class="deck-grid"></div>
+    <div class="deck-aura deck-aura--cyan"></div>
+    <div class="deck-aura deck-aura--violet"></div>
+  </div>
+
+  <!-- TOP PRESENTATION TOOLBAR (per modern-web-guidance toolbar guide) -->
+  <header class="deck-topbar">
+    <div class="deck-brand">
+      <span class="brand-hex" aria-hidden="true">⚔️</span>
+      <div>
+        <strong>ARISE</strong>
+        <span>SUBMISSION DECK // 10 SLIDES</span>
+      </div>
+    </div>
+
+    <div role="toolbar" focusgroup="toolbar wrap" aria-label="Presentation controls" aria-controls="deck-carousel" class="deck-toolbar">
+      <div role="group" aria-label="View options" class="toolbar-group">
+        <button type="button" id="toggle-notes-btn" aria-pressed="false" title="Toggle speaker notes">
+          📝 Notes
+        </button>
+        <button type="button" id="open-overview-btn" command="show-modal" commandfor="overview-dialog" title="View all slides">
+          ⊞ Grid
+        </button>
+      </div>
+      <span role="separator" aria-orientation="vertical" class="toolbar-sep"></span>
+      <div role="group" aria-label="Export and prototype" class="toolbar-group">
+        <a href="ARISE-Submission-Deck.pdf" download="ARISE-Submission-Deck.pdf" class="toolbar-link" title="Download submission deck PDF">
+          ⬇ Download PDF
+        </a>
+        <a href="index.html" class="toolbar-link" title="Open interactive prototype">
+          ▶ Live Prototype
+        </a>
+      </div>
+    </div>
+
+    <div class="slide-counter" id="slide-counter" aria-hidden="true">01 / 10</div>
+  </header>
+
+  <!-- CAROUSEL DECK CONTAINER -->
+  <main class="deck-stage">
+    <section id="deck-carousel" class="carousel" aria-roledescription="carousel" aria-label="ARISE Submission Deck">
+      <div class="carousel-controls">
+        <button type="button" id="prev-slide-btn" data-direction="previous" aria-label="Previous slide" aria-disabled="true">
+          ‹
+        </button>
+        <button type="button" id="next-slide-btn" data-direction="next" aria-label="Next slide">
+          ›
+        </button>
+      </div>
+
+      <div class="carousel-track" id="carousel-track" tabindex="0" role="group" aria-label="Slides">
+
+        <!-- SLIDE 1: COVER -->
+        <article class="slide slide--cover" role="group" aria-roledescription="slide" aria-label="1 of 10" data-marker-name="Slide 1: Title" data-notes="Open with the hook: India's gyms are booming, but 30M+ non-metro lifters train without trainers. ARISE turns Bluetooth earbuds into a ₹99/month Solo Leveling AI coach in Hinglish.">
+          <div class="slide-frame">
+            <div class="slide-meta">
+              <span class="kicker">[!] SYSTEM NOTIFICATION // SUBMISSION DECK</span>
+              <span class="slide-num">01 / 10</span>
+            </div>
+            <div class="cover-body">
+              <div class="cover-copy">
+                <p class="eyebrow">VOICE-FIRST AI GYM SYSTEM FOR INDIA</p>
+                <h1>ARISE, <span class="glow-cyan">HUNTER.</span></h1>
+                <p class="lead">The <strong>₹99/month</strong> Solo Leveling inspired, Hinglish-speaking personal trainer inside your Bluetooth earbuds — because you can't swipe a screen under a barbell.</p>
+                <div class="cover-pills">
+                  <span>🎙️ Hinglish Voice-First</span>
+                  <span>⚔️ E → S Rank Progression</span>
+                  <span>📱 ₹8K+ Android Offline-Ready</span>
+                  <span>💳 ₹99/mo UPI AutoPay</span>
+                </div>
+              </div>
+              <div class="status-preview-card">
+                <div class="card-bar">◈ PLAYER STATUS</div>
+                <div class="preview-rank">E → S</div>
+                <p class="preview-quote">"Tu E-Rank tha. Sabne tujhe kamzor bola. Par System ne tujhe chuna. Arise."</p>
+                <dl class="preview-stats">
+                  <div><dt>STR</dt><dd>Compound PRs</dd></div>
+                  <div><dt>AGI</dt><dd>Cardio &amp; HIIT</dd></div>
+                  <div><dt>VIT</dt><dd>Daily Streaks</dd></div>
+                  <div><dt>INT</dt><dd>Desi Protein</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: THE PROBLEM -->
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 10" data-marker-name="Slide 2: The Problem" data-notes="Highlight the gap: personal training is 10x too expensive, local gyms lack certified trainers, and existing fitness apps fail because hands are busy on the gym floor.">
+          <div class="slide-frame">
+            <div class="slide-meta">
+              <span class="kicker">01 // THE PROBLEM</span>
+              <span class="slide-num">02 / 10</span>
+            </div>
+            <h2>Millions Lift Daily With Zero Guidance — And Quit in 3 Months</h2>
+            <div class="grid-3">
+              <div class="hud-box hud-box--danger">
+                <span class="box-tag">COST BARRIER</span>
+                <h3>₹8K–₹15K/mo Trainers</h3>
+                <p>Real personal training costs more than a Tier-2 student or early job-holder earns in weeks. Most local gyms (₹500–₹2K/mo) only have one untrained "bhaiya" for 40 members.</p>
+              </div>
+              <div class="hud-box">
+                <span class="box-tag">FLOOR FRICTION</span>
+                <h3>Apps Die Under the Bar</h3>
+                <p>English-only, tap-heavy trackers (Strong, JEFIT, cult.fit) expect dry hands and screen focus. Sweat, chalk, and barbells force phones back into pockets.</p>
+              </div>
+              <div class="hud-box">
+                <span class="box-tag">BROKEN LOOP</span>
+                <h3>Injuries &amp; Plateaus</h3>
+                <p>Lifters copy strangers, round their backs on squats, eat random snacks post-gym, stall on weight, and drop out within 3–5 months.</p>
+              </div>
+            </div>
+            <div class="callout-strip">
+              <strong>Core Insight:</strong> The problem isn't lack of YouTube fitness videos — it's that <em>no product coaches in the moment, in their language, hands-free.</em>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: WHO HAS THE PROBLEM -->
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 10" data-marker-name="Slide 3: Target User" data-notes="Paint a vivid picture of the Tier-2/3 Indian gym brat: high aspiration, low trainer access, ₹8K-₹15K Android phone + ₹300 earbuds, huge anime overlap.">
+          <div class="slide-frame">
+            <div class="slide-meta">
+              <span class="kicker">02 // WHO HAS THE PROBLEM</span>
+              <span class="slide-num">03 / 10</span>
+            </div>
+            <h2>The "Gym Brat" of Tier-2 &amp; Tier-3 India</h2>
+            <div class="grid-2">
+              <div class="hud-box">
+                <span class="box-tag">USER PROFILE</span>
+                <ul class="clean-list">
+                  <li><strong>Age &amp; Cities:</strong> 17–28 yrs in Indore, Jaipur, Lucknow, Bhopal, Patna, Coimbatore</li>
+                  <li><strong>Income:</strong> ₹10,000–₹35,000/month (students, early jobbers, family businesses)</li>
+                  <li><strong>Hardware:</strong> ₹8K–₹15K Android + ₹300 Bluetooth earbuds</li>
+                  <li><strong>Language:</strong> Thinks &amp; speaks Hinglish — <em>"Bhai aaj chest day hai"</em></li>
+                  <li><strong>Culture:</strong> Follows Indian fitness YouTubers &amp; Solo Leveling (100M+ anime viewers in India)</li>
+                </ul>
+              </div>
+              <div class="hud-box hud-box--accent">
+                <span class="box-tag">ADDRESSABLE SCALE</span>
+                <div class="big-stat">8–12M <span>Core Hunters Today</span></div>
+                <p>Out of <strong>50–60M active gym-goers</strong> in India (~30–35M outside metros), 8–12M fit the young, smartphone-owning, Hinglish-speaking, trainer-less segment.</p>
+                <div class="sub-metrics">
+                  <div><strong>300K+</strong><span>Small Local Gyms</span></div>
+                  <div><strong>15–20%</strong><span>YoY Gym Growth</span></div>
+                  <div><strong>5–8M</strong><span>Rising Women Lifters</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: WHY VOICE COMES FIRST -->
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 10" data-marker-name="Slide 4: Why Voice First" data-notes="Emphasize that voice isn't a gimmick feature—it is the only UI physically compatible with heavy lifting in an Indian gym.">
+          <div class="slide-frame">
+            <div class="slide-meta">
+              <span class="kicker">03 // WHY VOICE COMES FIRST</span>
+              <span class="slide-num">04 / 10</span>
+            </div>
+            <h2>Voice Is Not a Feature — It Is the Only Viable Gym Interface</h2>
+            <div class="grid-3">
+              <div class="hud-box">
+                <span class="box-tag">01 • HANDS OCCUPIED</span>
+                <h3>Chalk, Iron &amp; Sweat</h3>
+                <p>For 80% of a workout, hands grip dumbbells or barbells. Saying <em>"Done, 85 kg 6 reps"</em> takes 1.5 seconds with zero friction.</p>
+              </div>
+              <div class="hud-box">
+                <span class="box-tag">02 • EYES ON MIRROR</span>
+                <h3>Form-Safe Coaching</h3>
+                <p>Looking down at a screen mid-set breaks neck/spine alignment. Earbud audio cues keep eyes on the mirror.</p>
+              </div>
+              <div class="hud-box">
+                <span class="box-tag">03 • HINGLISH SPEECH</span>
+                <h3>Spoken, Not Typed</h3>
+                <p>Code-switching between Hindi &amp; English feels natural in speech (<em>"Lower back mein pain hai"</em>) and clunky to type.</p>
+              </div>
+              <div class="hud-box">
+                <span class="box-tag">04 • 90s REST WINDOW</span>
+                <h3>Natural Banter Slot</h3>
+                <p>Between sets, solo lifters already crave a gym partner's push. The System fills that exact 60–120s rest gap.</p>
+              </div>
+              <div class="hud-box">
+                <span class="box-tag">05 • ANTI-DISTRACTION</span>
+                <h3>Phone Stays Pocketed</h3>
+                <p>Every screen unlock risks a 15-minute Instagram Reel detour. Voice locks focus inside the workout.</p>
+              </div>
+              <div class="hud-box">
+                <span class="box-tag">06 • ZERO JARGON WALL</span>
+                <h3>Accessible Guidance</h3>
+                <p>Replaces intimidating English terms ("RPE 8 hypertrophy") with clear spoken cues any lifter understands instantly.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 5: THE PRODUCT -->
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 10" data-marker-name="Slide 5: The Product" data-notes="Walk through an end-to-end workout session showing how ARISE handles planning, PR tracking, injury swapping, and Indian food nutrition.">
+          <div class="slide-frame">
+            <div class="slide-meta">
+              <span class="kicker">04 // THE VOICE-FIRST PRODUCT</span>
+              <span class="slide-num">05 / 10</span>
+            </div>
+            <h2>"The System" Inside Your Earbuds — Session Flow</h2>
+            <div class="dialogue-grid">
+              <div class="dialogue-step">
+                <span class="step-badge">PRE-SESSION</span>
+                <p class="user-line">🗣️ "System, arise."</p>
+                <p class="sys-line">🤖 "Welcome back, Level 11 Hunter. Aaj Pull Day hai — Deadlift se start. Last week 90 kg × 7 kiya tha. Aaj target: 92.5 kg."</p>
+              </div>
+              <div class="dialogue-step">
+                <span class="step-badge">MID-SET PR</span>
+                <p class="user-line">🗣️ "Done. 92.5 kg, 7 reps."</p>
+                <p class="sys-line">🤖 "PR achieved. Strength +1. Estimated max: 110 kg. 2 minute rest le, phir next set."</p>
+              </div>
+              <div class="dialogue-step">
+                <span class="step-badge">INJURY GUARD</span>
+                <p class="user-line">🗣️ "Lower back mein thoda pain hai."</p>
+                <p class="sys-line">🤖 "Ruk. Heavy deadlift rok. Hips peeche push kar, lighter Romanian Deadlift par switch kar."</p>
+              </div>
+              <div class="dialogue-step">
+                <span class="step-badge">DESI NUTRITION</span>
+                <p class="user-line">🗣️ "System, kya khaaun?"</p>
+                <p class="sys-line">🤖 "40g protein quest: 6 ande + 2 roti, ya 150g paneer bhurji + dal, ya soya + chhach. Intelligence +2."</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 6: SOLO LEVELING GAMIFICATION -->
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="6 of 10" data-marker-name="Slide 6: Gamification" data-notes="Show how Solo Leveling mechanics map 1-to-1 onto proven fitness behavior loops: streaks, progressive overload, challenges, and social accountability.">
+          <div class="slide-frame">
+            <div class="slide-meta">
+              <span class="kicker">05 // ANIME GAMIFICATION ENGINE</span>
+              <span class="slide-num">06 / 10</span>
+            </div>
+            <h2>Every Mechanic Mirrors Real Fitness Progression</h2>
+            <div class="grid-2">
+              <div class="hud-box">
+                <span class="box-tag">CORE PROGRESSION LOOP</span>
+                <ul class="clean-list">
+                  <li><strong>Ranks (E → S):</strong> Start E-Rank; unlock C, B, A, and S-Rank (Shadow Monarch) via real strength benchmarks.</li>
+                  <li><strong>Daily Quests + Penalty Zone:</strong> Mandatory daily bodyweight routine. Skip 1 day → Vitality -3, streak reset, next quest 1.5×.</li>
+                  <li><strong>Weekly Dungeon Raids:</strong> Timed themed workouts (Demon Castle Chest, Wolf Red Gate Legs) dropping <em>Elixirs of Recovery</em>.</li>
+                  <li><strong>Monthly Boss Trials:</strong> Defeat <em>Igris</em> or <em>Cerberus</em> (e.g., 1× BW Bench + 2km run) to rank up.</li>
+                </ul>
+              </div>
+              <div class="hud-box hud-box--accent">
+                <span class="box-tag">SOCIAL &amp; RETENTION MOAT</span>
+                <h3>👥 Shadow Army &amp; Guild Raids</h3>
+                <p>Invite gym friends as <strong>Shadow Soldiers</strong>. Query their streaks by voice and pool reps together to defeat weekly Guild Raid Bosses.</p>
+                <div class="rank-ladder">
+                  <span>E: Weakest</span>
+                  <span>D: Awakened</span>
+                  <span>C: Fighter</span>
+                  <span>B: Job Change</span>
+                  <span>A: Elite</span>
+                  <span class="gold">S: Monarch</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 7: TECH STACK & UNIT ECONOMICS -->
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="7 of 10" data-marker-name="Slide 7: Tech & Economics" data-notes="Explain how we deliver <800ms Hinglish voice in noisy basement gyms while keeping AI COGS under ₹15/user/month for ₹99/mo profitability.">
+          <div class="slide-frame">
+            <div class="slide-meta">
+              <span class="kicker">06 // ARCHITECTURE &amp; UNIT ECONOMICS</span>
+              <span class="slide-num">07 / 10</span>
+            </div>
+            <h2>Built for Noisy Gyms, ₹8K Androids &amp; ₹99/mo Margins</h2>
+            <div class="grid-2">
+              <div class="hud-box">
+                <span class="box-tag">VOICE &amp; MOBILE STACK</span>
+                <ul class="clean-list">
+                  <li><strong>Mobile (Android-first):</strong> Native Kotlin + Jetpack Compose, Room offline DB, Foreground Service + `AudioManager` music ducking.</li>
+                  <li><strong>Audio &amp; Noise:</strong> Picovoice Porcupine wake word, Silero VAD, RNNoise/Krisp plate-clank suppression.</li>
+                  <li><strong>Hinglish ASR / TTS:</strong> Sarvam AI / Whisper fine-tuned + Whisper.cpp offline fallback; Cartesia/ElevenLabs cached phrases.</li>
+                  <li><strong>Backend &amp; Pay:</strong> FastAPI + LiveKit/WebSockets (AWS Mumbai), PostgreSQL, Redis, Razorpay UPI AutoPay.</li>
+                </ul>
+              </div>
+              <div class="hud-box hud-box--accent">
+                <span class="box-tag">HYBRID COST ARCHITECTURE</span>
+                <h3>&lt;₹15/mo AI Cost at ₹99/mo Price</h3>
+                <ul class="clean-list">
+                  <li><strong>Rule Engine (₹0):</strong> Rest timers, XP, progressive overload math run deterministically in Kotlin.</li>
+                  <li><strong>Fast LLM (~₹6/mo):</strong> Gemini Flash / Groq Llama invoked only for open-ended coaching &amp; injury swaps.</li>
+                  <li><strong>Cached TTS (~₹5/mo):</strong> Top 100 System voice lines pre-cached on device.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 8: IMPACT & SUCCESS METRICS -->
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="8 of 10" data-marker-name="Slide 8: Impact & KPIs" data-notes="Highlight concrete North Star metrics proving habit formation and real strength outcomes rather than vanity downloads.">
+          <div class="slide-frame">
+            <div class="slide-meta">
+              <span class="kicker">07 // IMPACT &amp; SUCCESS METRICS</span>
+              <span class="slide-num">08 / 10</span>
+            </div>
+            <h2>How We Know ARISE Worked</h2>
+            <div class="grid-4">
+              <div class="kpi-card">
+                <span class="kpi-label">DAY-30 RETENTION</span>
+                <strong class="kpi-val">&gt;35%</strong>
+                <p>vs 10–15% fitness app average</p>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">DAY-90 RETENTION</span>
+                <strong class="kpi-val">&gt;20%</strong>
+                <p>Beating India's 3-month gym cliff</p>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">VOICE TURNS / SESSION</span>
+                <strong class="kpi-val">&gt;15</strong>
+                <p>Active hands-free coaching loop</p>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">FREE → PAID (₹99)</span>
+                <strong class="kpi-val">&gt;8%</strong>
+                <p>Driven by C-Rank License gate</p>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top: 1rem;">
+              <div class="hud-box">
+                <span class="box-tag">REAL FITNESS OUTCOMES</span>
+                <p><strong>+2–5% MoM compound lift progression</strong> across logged sets + reduced self-reported lower-back/shoulder injuries via real-time form cues.</p>
+              </div>
+              <div class="hud-box">
+                <span class="box-tag">ORGANIC GROWTH SIGNAL</span>
+                <p><strong>30%+ referrals</strong> from Shadow Army WhatsApp invites &amp; Hunters sharing <em>"D-Rank se C-Rank hogaya"</em> status cards on Instagram Stories.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 9: RISKS & MITIGATIONS -->
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="9 of 10" data-marker-name="Slide 9: Risks" data-notes="Show realistic awareness of the four biggest failure modes and concrete engineering/product mitigations.">
+          <div class="slide-frame">
+            <div class="slide-meta">
+              <span class="kicker">08 // KEY RISKS &amp; MITIGATIONS</span>
+              <span class="slide-num">09 / 10</span>
+            </div>
+            <h2>De-Risking Retention, Gym Audio &amp; IP</h2>
+            <div class="risk-table">
+              <div class="risk-row">
+                <div class="risk-name"><strong>1. Week-3 Novelty Cliff</strong><span>Theme wears off</span></div>
+                <div class="risk-fix">Tie every XP/stat gain strictly to <strong>real progressive overload</strong> (kg lifted &amp; reps) so the game mirrors actual physique gains.</div>
+              </div>
+              <div class="risk-row">
+                <div class="risk-name"><strong>2. Loud Gym ASR Errors</strong><span>Music + clanking plates</span></div>
+                <div class="risk-fix">On-device RNNoise + short structured numeric grammar + 1-phrase voice correction (<em>"Nahi, 85 kg tha"</em>) + offline Whisper.cpp fallback.</div>
+              </div>
+              <div class="risk-row">
+                <div class="risk-name"><strong>3. Solo Leveling IP</strong><span>Trademark boundaries</span></div>
+                <div class="risk-fix">Pursue official Crunchyroll/Kakao co-branding OR ship original dark-fantasy "Hunter System" lore keeping universal terms (Hunter, Gate, Rank).</div>
+              </div>
+              <div class="risk-row">
+                <div class="risk-name"><strong>4. ₹99 Price Resistance</strong><span>Free YouTube competition</span></div>
+                <div class="risk-fix">Generous Free E–D Rank hooks habits for 14 days; C-Rank gate + UPI AutoPay converts invested users who refuse to lose streaks.</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 10: GO-TO-MARKET & LIVE PROTOTYPE -->
+        <article class="slide slide--closing" role="group" aria-roledescription="slide" aria-label="10 of 10" data-marker-name="Slide 10: Roadmap & Demo" data-notes="Close with the concrete 90-day launch plan across Indore, Jaipur, and Lucknow local gyms, and invite judges/evaluators to test the live prototype.">
+          <div class="slide-frame">
+            <div class="slide-meta">
+              <span class="kicker">09 // ROADMAP &amp; LIVE PROTOTYPE</span>
+              <span class="slide-num">10 / 10</span>
+            </div>
+            <div class="closing-body">
+              <h2>90-Day Launch Plan &amp; Interactive Prototype</h2>
+              <div class="grid-3">
+                <div class="hud-box">
+                  <span class="box-tag">DAYS 1–30 // BUILD</span>
+                  <h3>Voice Loop MVP</h3>
+                  <p>Kotlin earbud audio service + Hinglish ASR/TTS pipeline + Push/Pull/Legs System Brain tested in 5 local Indore gyms.</p>
+                </div>
+                <div class="hud-box">
+                  <span class="box-tag">DAYS 31–60 // BETA</span>
+                  <h3>1,000 Founding Hunters</h3>
+                  <p>Partner with mid-tier Indian fitness creators &amp; 30 neighbourhood gyms across Indore, Jaipur &amp; Lucknow.</p>
+                </div>
+                <div class="hud-box">
+                  <span class="box-tag">DAYS 61–90 // SCALE</span>
+                  <h3>Shadow Army Viral Loop</h3>
+                  <p>Launch Guild Raids, C-Rank ₹99 UPI AutoPay license, and shareable Rank-Up Instagram Story cards.</p>
+                </div>
+              </div>
+              <div class="closing-cta">
+                <div>
+                  <strong>Interactive Web Simulator Ready Now</strong>
+                  <p>Test Hinglish voice commands, Status Window leveling, Daily Quests, Penalty Zone, and Dungeon Raids live.</p>
+                </div>
+                <div class="closing-buttons">
+                  <a href="index.html" class="btn-deck-primary">▶ Launch ARISE Prototype</a>
+                  <a href="ARISE-Submission-Deck.pdf" download="ARISE-Submission-Deck.pdf" class="btn-deck-outline">⬇ Download PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="visually-hidden" id="carousel-status" role="status" aria-live="polite"></p>
+      <nav class="carousel-markers" id="carousel-markers" aria-label="Choose a slide"></nav>
+    </section>
+
+    <!-- SPEAKER NOTES PANEL (toggled by Notes button) -->
+    <aside id="speaker-notes-bar" class="speaker-notes-bar" hidden>
+      <strong>SPEAKER NOTES:</strong>
+      <span id="speaker-notes-text"></span>
+    </aside>
+  </main>
+
+  <!-- SLIDE OVERVIEW GRID MODAL (Native <dialog>) -->
+  <dialog id="overview-dialog" class="overview-dialog" closedby="any" aria-labelledby="overview-title">
+    <div class="overview-head">
+      <h1 id="overview-title">Submission Deck Overview (10 Slides)</h1>
+      <form method="dialog">
+        <button type="submit" class="overview-close" aria-label="Close slide overview">✕</button>
+      </form>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </dialog>
+</body>
+</html>

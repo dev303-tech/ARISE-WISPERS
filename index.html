@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="ARISE — The Solo Leveling inspired, Hinglish voice-first AI gym coach for India. Level up from E-Rank to Shadow Monarch with hands-free earbud coaching.">
+  <title>ARISE — The Solo Leveling Voice Gym System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-monarch-theme="cyan">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Scroll Progress Mana Beam (scroll-progress-indicator) -->
+  <div id="mana-scroll-progress" class="mana-scroll-progress" aria-hidden="true"></div>
+
+  <!-- Dynamic Multi-Layer Solo Leveling Background -->
+  <div class="system-bg" aria-hidden="true">
+    <canvas id="mana-canvas"></canvas>
+    <div class="system-grid"></div>
+    <div class="system-scanlines"></div>
+
+    <!-- Parallax Magic Rune Rings & Shadow Mist -->
+    <div class="parallax-wrapper">
+      <div class="parallax-layer parallax-layer--runes">
+        <svg class="magic-circle" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="1" stroke-dasharray="8 6" opacity="0.35"/>
+          <circle cx="200" cy="200" r="150" stroke="currentColor" stroke-width="1.5" opacity="0.45"/>
+          <polygon points="200,25 351,287 49,287" stroke="currentColor" stroke-width="1" opacity="0.25"/>
+          <polygon points="200,375 351,113 49,113" stroke="currentColor" stroke-width="1" opacity="0.25"/>
+          <circle cx="200" cy="200" r="92" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="parallax-layer parallax-layer--aura-violet"></div>
+      <div class="parallax-layer parallax-layer--aura-cyan"></div>
+    </div>
+  </div>
+
+  <!-- Global Click / Shadow Slash FX Layer -->
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <!-- Floating System Notification Toast -->
+  <div id="system-toast-region" class="system-toast-region" role="status" aria-live="polite"></div>
+
+  <!-- Dramatic "ARISE" Shadow Extraction Overlay -->
+  <div id="arise-overlay" class="arise-overlay" aria-hidden="true">
+    <div class="arise-mist"></div>
+    <div class="arise-sigil-wrap">
+      <span class="arise-kicker">SHADOW EXTRACTION SUCCEEDED</span>
+      <span class="arise-word">ARISE</span>
+      <span class="arise-sub">起來 • MANA RESONANCE SYNCHRONIZED</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="ARISE Home">
+        <span class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ARISE</span>
+          <span class="brand-tag" id="gate-depth-tag">GATE DEPTH: E-RANK SURFACE</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#voice-console">Voice System</a>
+        <a href="#status-window">Status &amp; Skills</a>
+        <a href="#quests-raids">Gate Raids</a>
+        <a href="#shadow-army">Shadow Army</a>
+        <a href="#pricing">Hunter License</a>
+        <a href="deck.html">Pitch Deck</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="motion-toggle-btn" class="btn btn-ghost btn-sm" aria-pressed="false">
+          <span aria-hidden="true">⏸</span> Pause Motion
+        </button>
+        <button type="button" id="audio-toggle-btn" class="btn btn-ghost btn-sm" aria-pressed="true">
+          <span aria-hidden="true">🔊</span> System Voice
+        </button>
+        <a href="#awakening" class="btn btn-primary btn-sm slash-btn">Awaken</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="system-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>[!] SYSTEM ALERT: YOU HAVE ACQUIRED THE QUALIFICATION TO BE A PLAYER</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-eyebrow">SOLO LEVELING VOICE-FIRST GYM SYSTEM</span>
+            <span class="title-line">ARISE,</span>
+            <span class="title-line text-glow-cyan">SHADOW HUNTER.</span>
+          </h1>
+
+          <p class="hero-lead">
+            The <strong>₹99/month</strong> Hinglish AI coach inside your Bluetooth earbuds. Keep your phone in your pocket. Hear your quests, log PRs mid-set, dodge injuries, and evolve from <strong>E-Rank</strong> to <strong>Shadow Monarch</strong>.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" id="hero-arise-btn" class="btn btn-primary btn-lg slash-btn">
+              <span aria-hidden="true">⚔️</span> Trigger "ARISE" Awakening
+            </button>
+            <a href="#status-window" class="btn btn-outline btn-lg slash-btn">Open Status Window</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-item tilt-card">
+              <dt>Hunter License</dt>
+              <dd>₹99<span class="metric-unit">/mo</span></dd>
+            </div>
+            <div class="metric-item tilt-card">
+              <dt>Voice Latency</dt>
+              <dd>&lt;800<span class="metric-unit">ms</span></dd>
+            </div>
+            <div class="metric-item tilt-card">
+              <dt>Hardware</dt>
+              <dd>₹8K+ <span class="metric-unit">Android</span></dd>
+            </div>
+            <div class="metric-item tilt-card">
+              <dt>Language</dt>
+              <dd>Hinglish <span class="metric-unit">Native</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- INTERACTIVE SYSTEM VOICE CONSOLE -->
+        <div id="voice-console" class="system-window system-window--hud voice-console" aria-label="Interactive System Voice Simulator">
+          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+          <div class="window-chrome">
+            <span class="window-title">
+              <span class="chrome-icon" aria-hidden="true">[!]</span> SYSTEM VOICE TERMINAL
+            </span>
+            <span class="window-status" id="voice-status-badge">STANDBY</span>
+          </div>
+
+          <div class="console-body">
+            <div class="waveform-stage" id="waveform-stage" data-state="idle">
+              <div class="mana-core" aria-hidden="true">
+                <div class="mana-ring mana-ring--outer"></div>
+                <div class="mana-ring mana-ring--inner"></div>
+                <div class="waveform-bars">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span>
+                </div>
+              </div>
+              <p class="waveform-caption" id="waveform-caption">Put on earbuds or tap a Hinglish voice command</p>
+            </div>
+
+            <div class="transcript-log" id="transcript-log" aria-live="polite" aria-label="System conversation log">
+              <div class="msg msg-system">
+                <span class="msg-speaker">SYSTEM</span>
+                <p>Welcome, Player. Phone jeb mein rakh. Earbuds laga. Bolo <em>"System, arise"</em> ya neeche koi command tap karo.</p>
+              </div>
+            </div>
+
+            <div class="quick-commands" aria-label="Sample Hinglish voice commands">
+              <button type="button" class="cmd-chip" data-cmd="System, arise">"System, arise"</button>
+              <button type="button" class="cmd-chip" data-cmd="Done. 85 kg, 6 reps">"Done. 85 kg, 6 reps"</button>
+              <button type="button" class="cmd-chip" data-cmd="Lower back mein pain hai">"Lower back mein pain hai"</button>
+              <button type="button" class="cmd-chip" data-cmd="System, kya khaaun?">"System, kya khaaun?"</button>
+              <button type="button" class="cmd-chip" data-cmd="Shadow Army status">"Shadow Army status"</button>
+            </div>
+
+            <form class="voice-input-row" id="voice-text-form">
+              <label for="voice-command-input" class="visually-hidden">Type or speak a Hinglish command</label>
+              <input
+                type="text"
+                id="voice-command-input"
+                name="command"
+                placeholder="Type Hinglish command (e.g., 90 kg 5 reps done)..."
+                autocomplete="off"
+                enterkeyhint="send"
+              >
+              <button type="button" id="mic-listen-btn" class="btn btn-icon" aria-label="Speak using microphone" title="Speak with Microphone">
+                🎙️
+              </button>
+              <button type="submit" class="btn btn-primary slash-btn">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GATE DIVIDER -->
+    <div class="gate-divider" aria-hidden="true">
+      <span class="gate-line"></span>
+      <span class="gate-glyph">◈ PHASE I — VOICE OVER SCREEN ◈</span>
+      <span class="gate-line"></span>
+    </div>
+
+    <!-- WHY VOICE COMES FIRST (4 CORE PILLARS WITH 3D TILT) -->
+    <section class="section pillars-section" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">SYSTEM ARCHITECTURE // WHY VOICE COMES FIRST</p>
+          <h2 id="pillars-heading">You Can't Swipe a Screen Under a Barbell</h2>
+          <p class="section-sub">Engineered for Tier-2/3 Indian local gyms — chalked hands, loud speakers, zero personal trainer, and ₹8,000 Android phones.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="system-card tilt-card reveal-on-scroll">
+            <span class="card-index">SYS // 01</span>
+            <h3>Hands Never Free</h3>
+            <p>Gripping dumbbells, braced under squats, dripping sweat. Tapping a screen 25 times a session breaks flow. Voice logs sets in 2 seconds flat.</p>
+          </article>
+          <article class="system-card tilt-card reveal-on-scroll">
+            <span class="card-index">SYS // 02</span>
+            <h3>Hinglish Native</h3>
+            <p>Lifters think in code-switched Hinglish: <em>"Bhai, shoulder ka PR maarunga."</em> The System commands you in natural Hindi-English.</p>
+          </article>
+          <article class="system-card tilt-card reveal-on-scroll">
+            <span class="card-index">SYS // 03</span>
+            <h3>Eyes On Mirror</h3>
+            <p>Looking down at your phone ruins form and causes lower-back injuries. Audio form cues keep your spine neutral and eyes locked on the mirror.</p>
+          </article>
+          <article class="system-card tilt-card reveal-on-scroll">
+            <span class="card-index">SYS // 04</span>
+            <h3>Zero Distraction</h3>
+            <p>One unlock to log a set leads to 15 minutes of Instagram reels. ARISE keeps your phone locked in your pocket and your focus inside the Gate.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE HUNTER STATUS WINDOW, SKILLS & DAILY QUEST -->
+    <section id="status-window" class="section status-section" aria-labelledby="status-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">PLAYER INTERFACE // LIVE HOLOGRAM HUD</p>
+          <h2 id="status-heading">Hunter Status, Skills &amp; Daily Quest</h2>
+          <p class="section-sub">Activate Hunter Skills, switch your Job Class, complete Daily Quests, or clear Dungeons below. Your Rank, Aura, and Stats evolve live.</p>
+        </div>
+
+        <!-- JOB CLASS / AURA SWITCHER -->
+        <div class="job-bar system-window reveal-on-scroll">
+          <div class="job-bar-label">
+            <span class="label-mono">JOB CHANGE QUEST // SELECT HUNTER CLASS:</span>
+            <strong id="active-job-desc">Shadow Monarch (Balanced Hypertrophy + Strength)</strong>
+          </div>
+          <div class="job-buttons" role="group" aria-label="Select Hunter Job Class">
+            <button type="button" class="job-btn is-active" data-job="monarch" data-theme="cyan" data-desc="Shadow Monarch (Balanced Hypertrophy + Strength)">
+              👑 Shadow Monarch
+            </button>
+            <button type="button" class="job-btn" data-job="necromancer" data-theme="violet" data-desc="Necromancer (High-Volume Aesthetics + Shadow Army)">
+              🟣 Necromancer
+            </button>
+            <button type="button" class="job-btn" data-job="knight" data-theme="crimson" data-desc="Blood-Red Knight (Heavy Powerlifting + Compound PRs)">
+              🔴 Blood-Red Knight
+            </button>
+          </div>
+        </div>
+
+        <div class="hud-grid">
+          <!-- STATUS WINDOW -->
+          <div class="system-window system-window--hud status-window reveal-on-scroll">
+            <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+            <div class="window-chrome">
+              <span class="window-title"><span aria-hidden="true">◈</span> STATUS</span>
+              <button type="button" id="reset-hunter-btn" class="btn btn-ghost btn-xs">Reset E-Rank</button>
+            </div>
+
+            <div class="status-header">
+              <div class="rank-emblem" id="rank-emblem">
+                <span class="rank-letter" id="hunter-rank-letter">D</span>
+              </div>
+              <div class="hunter-identity">
+                <div class="identity-row">
+                  <span class="label-mono">NAME:</span>
+                  <strong id="hunter-name-display">AARAV (HUNTER)</strong>
+                </div>
+                <div class="identity-row">
+                  <span class="label-mono">JOB:</span>
+                  <span class="title-badge" id="hunter-job-display">Shadow Monarch</span>
+                </div>
+                <div class="identity-row">
+                  <span class="label-mono">TITLE:</span>
+                  <span class="title-badge" id="hunter-title-display">Awakened</span>
+                </div>
+                <div class="identity-row">
+                  <span class="label-mono">LEVEL:</span>
+                  <strong class="level-num" id="hunter-level-display">11</strong>
+                  <span class="rank-pill" id="hunter-rank-pill">D-RANK</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="xp-block">
+              <div class="xp-labels">
+                <span>EXPERIENCE (XP)</span>
+                <span id="xp-text">420 / 500 XP</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-valuenow="420" aria-label="Hunter Experience Progress" id="xp-progressbar">
+                <div class="progress-fill progress-fill--cyan" id="xp-fill" style="width: 84%"></div>
+              </div>
+            </div>
+
+            <div class="stats-list" aria-label="Hunter base statistics">
+              <div class="stat-row">
+                <span class="stat-name">💪 STRENGTH</span>
+                <div class="stat-bar-wrap"><div class="stat-bar" id="bar-str" style="width: 24%"></div></div>
+                <span class="stat-val" id="val-str">24</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-name">⚡ AGILITY</span>
+                <div class="stat-bar-wrap"><div class="stat-bar" id="bar-agi" style="width: 15%"></div></div>
+                <span class="stat-val" id="val-agi">15</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-name">❤️ VITALITY</span>
+                <div class="stat-bar-wrap"><div class="stat-bar" id="bar-vit" style="width: 31%"></div></div>
+                <span class="stat-val" id="val-vit">31</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-name">🧠 INTELLIGENCE</span>
+                <div class="stat-bar-wrap"><div class="stat-bar" id="bar-int" style="width: 18%"></div></div>
+                <span class="stat-val" id="val-int">18</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-name">👁️ PERCEPTION</span>
+                <div class="stat-bar-wrap"><div class="stat-bar" id="bar-per" style="width: 12%"></div></div>
+                <span class="stat-val" id="val-per">12</span>
+              </div>
+            </div>
+
+            <div class="streak-strip">
+              <span>🔥 Streak: <strong id="streak-days">14 Days</strong></span>
+              <span>🧪 Inventory: <strong id="inventory-count">1 Elixir</strong></span>
+            </div>
+          </div>
+
+          <!-- DAILY QUEST WINDOW -->
+          <div class="system-window system-window--hud quest-window reveal-on-scroll">
+            <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+            <div class="window-chrome">
+              <span class="window-title"><span aria-hidden="true">[!]</span> DAILY QUEST: STRENGTH TRAINING</span>
+              <span class="countdown-pill" id="quest-countdown">14:22:09 LEFT</span>
+            </div>
+
+            <p class="quest-quote">"Daily Quest complete na karne par Hunter ko <strong>Penalty Zone</strong> mein bheja jaayega."</p>
+
+            <ul class="quest-checklist" id="daily-quest-list">
+              <li>
+                <label class="quest-item">
+                  <input type="checkbox" class="quest-checkbox" data-quest="pushups" data-stat="str" data-xp="40">
+                  <span class="quest-label">Push-ups (Chest &amp; Triceps)</span>
+                  <span class="quest-count">0 / 100</span>
+                </label>
+              </li>
+              <li>
+                <label class="quest-item">
+                  <input type="checkbox" class="quest-checkbox" data-quest="squats" data-stat="str" data-xp="40">
+                  <span class="quest-label">Bodyweight Squats</span>
+                  <span class="quest-count">0 / 100</span>
+                </label>
+              </li>
+              <li>
+                <label class="quest-item">
+                  <input type="checkbox" class="quest-checkbox" data-quest="burpees" data-stat="agi" data-xp="40">
+                  <span class="quest-label">Burpees / Conditioning</span>
+                  <span class="quest-count">0 / 50</span>
+                </label>
+              </li>
+              <li>
+                <label class="quest-item">
+                  <input type="checkbox" class="quest-checkbox" data-quest="run" data-stat="vit" data-xp="50">
+                  <span class="quest-label">10 km Walk / Run</span>
+                  <span class="quest-count">0 / 10 km</span>
+                </label>
+              </li>
+            </ul>
+
+            <div class="quest-actions">
+              <button type="button" id="claim-daily-btn" class="btn btn-primary slash-btn" disabled>
+                Claim Daily Reward (+170 XP)
+              </button>
+              <button type="button" id="trigger-penalty-btn" class="btn btn-danger-outline" command="show-modal" commandfor="penalty-dialog">
+                ⚠️ Preview Penalty Zone
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVE HUNTER SKILLS BAR -->
+        <div class="skills-panel reveal-on-scroll">
+          <div class="skills-head">
+            <span class="label-mono">ACTIVE &amp; PASSIVE SKILLS // CLICK TO ACTIVATE BUFF</span>
+            <span class="skills-hint">Boosts stats + plays System cue</span>
+          </div>
+          <div class="skills-grid">
+            <button type="button" class="skill-card tilt-card" data-skill="bloodlust" data-stat="str" data-xp="20">
+              <span class="skill-rank">LV.2</span>
+              <strong>🩸 Bloodlust</strong>
+              <span>Heavy compound PR mindset (+1 STR)</span>
+            </button>
+            <button type="button" class="skill-card tilt-card" data-skill="sprint" data-stat="agi" data-xp="20">
+              <span class="skill-rank">LV.3</span>
+              <strong>⚡ Sprint</strong>
+              <span>+30% cardio &amp; HIIT burst (+1 AGI)</span>
+            </button>
+            <button type="button" class="skill-card tilt-card" data-skill="tenacity" data-stat="vit" data-xp="20">
+              <span class="skill-rank">PASSIVE</span>
+              <strong>🛡️ Tenacity</strong>
+              <span>Zero-skip recovery shield (+1 VIT)</span>
+            </button>
+            <button type="button" class="skill-card tilt-card" data-skill="rulers" data-stat="per" data-xp="20">
+              <span class="skill-rank">LV.1</span>
+              <strong>👑 Ruler's Authority</strong>
+              <span>Eccentric tempo &amp; form lock (+1 PER)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GATE DIVIDER -->
+    <div class="gate-divider" aria-hidden="true">
+      <span class="gate-line"></span>
+      <span class="gate-glyph">◈ PHASE II — DUNGEON GATES &amp; BOSS TRIALS ◈</span>
+      <span class="gate-line"></span>
+    </div>
+
+    <!-- DUNGEONS, BOSS RAIDS & NUTRITION (ACCESSIBLE TABS) -->
+    <section id="quests-raids" class="section raids-section" aria-labelledby="raids-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">DUNGEONS // BOSS TRIALS // INDIAN NUTRITION</p>
+          <h2 id="raids-heading">Step Into the Gate. Defeat the Boss.</h2>
+          <p class="section-sub">Dimensional Gate workouts with live voice rest timers, monthly rank-up trials, and Indian protein quests.</p>
+        </div>
+
+        <div class="tabs-shell" id="raids-tabs">
+          <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="System Quests and Raids">
+            <button type="button" role="tab" id="tab-dungeons" aria-selected="true" focusgroupstart>🌀 Weekly Dungeons</button>
+            <button type="button" role="tab" id="tab-bosses" aria-selected="false">👹 Boss Trials (Rank-Up)</button>
+            <button type="button" role="tab" id="tab-nutrition" aria-selected="false">🥚 Indian Nutrition Quests</button>
+          </div>
+
+          <!-- TAB 1: DUNGEONS -->
+          <div role="tabpanel" id="panel-dungeons" aria-labelledby="tab-dungeons" tabindex="0">
+            <div class="panel-inner">
+              <div class="raids-grid">
+                <article class="raid-card tilt-card" data-gate="blue">
+                  <div class="gate-portal-preview" aria-hidden="true">
+                    <div class="gate-vortex gate-vortex--blue"></div>
+                    <span class="raid-tier rank-d">D-RANK BLUE GATE</span>
+                  </div>
+                  <h3>Demon Castle: Chest Raid</h3>
+                  <p class="raid-meta">45 Min Limit • 6 Exercises • Progressive Overload</p>
+                  <p>Flat Bench Press, Incline Dumbbell, Cable Flyes, Weighted Dips. Beat last week's volume to drop an Elixir of Recovery.</p>
+                  <button type="button" class="btn btn-primary slash-btn enter-dungeon-btn" data-dungeon="demon-castle">
+                    Enter Blue Gate
+                  </button>
+                </article>
+
+                <article class="raid-card tilt-card" data-gate="emerald">
+                  <div class="gate-portal-preview" aria-hidden="true">
+                    <div class="gate-vortex gate-vortex--emerald"></div>
+                    <span class="raid-tier rank-c">C-RANK GATE</span>
+                  </div>
+                  <h3>Spider Dungeon: Back &amp; Biceps</h3>
+                  <p class="raid-meta">50 Min Limit • 5 Pull Movements • Grip Test</p>
+                  <p>Barbell Deadlift, Weighted Pull-ups, Lat Pulldown, Face Pulls, Hammer Curls. Voice-cued eccentric tempo.</p>
+                  <button type="button" class="btn btn-primary slash-btn enter-dungeon-btn" data-dungeon="spider-dungeon">
+                    Enter C-Rank Gate
+                  </button>
+                </article>
+
+                <article class="raid-card tilt-card" data-gate="red">
+                  <div class="gate-portal-preview" aria-hidden="true">
+                    <div class="gate-vortex gate-vortex--red"></div>
+                    <span class="raid-tier rank-red">B-RANK RED GATE</span>
+                  </div>
+                  <h3>Wolf Dungeon: Leg Annihilation</h3>
+                  <p class="raid-meta">55 Min Limit • High Intensity • No Escape</p>
+                  <p>Barbell Back Squat, Romanian Deadlift, Walking Lunges, Calf Raises. Built to punish anyone skipping leg day.</p>
+                  <button type="button" class="btn btn-danger-outline slash-btn enter-dungeon-btn" data-dungeon="wolf-dungeon">
+                    Enter Red Gate
+                  </button>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: BOSS TRIALS -->
+          <div role="tabpanel" id="panel-bosses" aria-labelledby="tab-bosses" hidden="until-found">
+            <div class="panel-inner">
+              <div class="raids-grid">
+                <article class="raid-card boss-card tilt-card">
+                  <div class="gate-portal-preview" aria-hidden="true">
+                    <div class="gate-vortex gate-vortex--red"></div>
+                    <span class="raid-tier rank-c">RANK-UP TRIAL → C-RANK</span>
+                  </div>
+                  <h3>Igris, The Blood-Red Knight</h3>
+                  <p class="raid-meta">7-Day Cooldown on Failure • Benchmark Test</p>
+                  <ul class="boss-reqs">
+                    <li>Bench Press: 1.0× Bodyweight × 8 reps</li>
+                    <li>Squat: 1.25× Bodyweight × 5 reps</li>
+                    <li>2 km Run: Under 10:30 minutes</li>
+                  </ul>
+                  <button type="button" class="btn btn-outline slash-btn enter-dungeon-btn" data-dungeon="boss-igris">
+                    Challenge Igris
+                  </button>
+                </article>
+
+                <article class="raid-card boss-card tilt-card">
+                  <div class="gate-portal-preview" aria-hidden="true">
+                    <div class="gate-vortex gate-vortex--violet"></div>
+                    <span class="raid-tier rank-b">RANK-UP TRIAL → B-RANK</span>
+                  </div>
+                  <h3>Cerberus, Gatekeeper of Hell</h3>
+                  <p class="raid-meta">Unlocks Job Change Quest</p>
+                  <ul class="boss-reqs">
+                    <li>Deadlift: 1.75× Bodyweight × 3 reps</li>
+                    <li>12 Strict Pull-ups unbroken</li>
+                    <li>30-Day Unbroken Streak</li>
+                  </ul>
+                  <button type="button" class="btn btn-outline slash-btn enter-dungeon-btn" data-dungeon="boss-cerberus">
+                    Challenge Cerberus
+                  </button>
+                </article>
+
+                <article class="raid-card boss-card tilt-card">
+                  <div class="gate-portal-preview" aria-hidden="true">
+                    <div class="gate-vortex gate-vortex--monarch"></div>
+                    <span class="raid-tier rank-s">FINAL TRIAL → S-RANK</span>
+                  </div>
+                  <h3>Shadow Monarch Awakening</h3>
+                  <p class="raid-meta">365-Day Consistency • All Stats 80+</p>
+                  <ul class="boss-reqs">
+                    <li>Bench 1.5× BW / Squat 2× BW / DL 2.25× BW</li>
+                    <li>Lead a Shadow Army of 5+ Active Hunters</li>
+                    <li>Complete Red Gate Solo without Penalty</li>
+                  </ul>
+                  <button type="button" class="btn btn-outline slash-btn enter-dungeon-btn" data-dungeon="boss-monarch">
+                    Inspect Final Trial
+                  </button>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: INDIAN NUTRITION -->
+          <div role="tabpanel" id="panel-nutrition" aria-labelledby="tab-nutrition" hidden="until-found">
+            <div class="panel-inner">
+              <div class="nutrition-layout system-window">
+                <div class="nutrition-intro">
+                  <h3>No Avocado Toast. Real Indian Protein.</h3>
+                  <p>Most fitness apps tell a ₹15K/month lifter in Indore to eat salmon and quinoa. ARISE speaks in <strong>ande, paneer, dal, chhach, and roasted chana</strong> — optimized for budget and muscle recovery.</p>
+                  <p class="nutrition-target">Post-Workout Quest Target: <strong class="text-glow-cyan">40g Protein</strong> → Grants <strong>+2 Intelligence</strong> &amp; <strong>+60 XP</strong></p>
+                </div>
+
+                <div class="meal-options" id="meal-options">
+                  <button type="button" class="meal-btn tilt-card" data-protein="38" data-cost="₹55" data-name="6 Whole Eggs + 2 Roti">
+                    <span class="meal-title">🍳 6 Ande Omelette + 2 Roti</span>
+                    <span class="meal-macros">38g Protein • ~₹55</span>
+                  </button>
+                  <button type="button" class="meal-btn tilt-card" data-protein="42" data-cost="₹85" data-name="150g Paneer Bhurji + Dal">
+                    <span class="meal-title">🧀 150g Paneer Bhurji + 1 Bowl Dal</span>
+                    <span class="meal-macros">42g Protein • ~₹85</span>
+                  </button>
+                  <button type="button" class="meal-btn tilt-card" data-protein="40" data-cost="₹90" data-name="1 Scoop Whey + Banana + Makhana">
+                    <span class="meal-title">🥤 1 Scoop Whey + Kela + Makhana</span>
+                    <span class="meal-macros">40g Protein • ~₹90</span>
+                  </button>
+                  <button type="button" class="meal-btn tilt-card" data-protein="34" data-cost="₹45" data-name="Soya Chunks + Chhach + Chana">
+                    <span class="meal-title">🥣 60g Soya Chunks + Chhach + Chana</span>
+                    <span class="meal-macros">34g Protein • ~₹45</span>
+                  </button>
+                </div>
+                <p class="meal-feedback" id="meal-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHADOW ARMY & GUILD RAID -->
+    <section id="shadow-army" class="section army-section" aria-labelledby="army-heading">
+      <div class="container army-grid">
+        <div class="army-info reveal-on-scroll">
+          <p class="section-kicker">SOCIAL MULTIPLAYER // SHADOW EXTRACTION</p>
+          <h2 id="army-heading">Command Your Shadow Army</h2>
+          <p>Lifting alone in a local gym kills consistency. Extract your gym bros as <strong>Shadow Soldiers</strong>. Hear their streaks by voice and combine reps to break cooperative <strong>Guild Raid Bosses</strong>.</p>
+
+          <div class="guild-boss-box system-window">
+            <div class="guild-boss-top">
+              <span>⚔️ ACTIVE GUILD RAID: VULCAN (WEEKLY)</span>
+              <strong id="guild-hp-text">1,840 / 3,000 REPS</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="1840" aria-label="Guild Raid Boss Progress" id="guild-progressbar">
+              <div class="progress-fill progress-fill--violet" id="guild-hp-fill" style="width: 61%"></div>
+            </div>
+            <div class="guild-actions">
+              <button type="button" id="contribute-reps-btn" class="btn btn-primary btn-sm slash-btn">Log +50 Squad Reps</button>
+              <button type="button" id="copy-invite-btn" class="btn btn-outline btn-sm">Extract Shadow (ARISE)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="system-window system-window--hud army-roster reveal-on-scroll">
+          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+          <div class="window-chrome">
+            <span class="window-title">SHADOW SOLDIERS (<span id="soldier-count">3</span> / 5 SLOTS)</span>
+            <span class="window-status">LINKED</span>
+          </div>
+          <ul class="soldier-list" id="soldier-list">
+            <li class="soldier-row">
+              <span class="soldier-rank rank-c">C</span>
+              <div class="soldier-meta">
+                <strong>Igris-Rahul (Indore)</strong>
+                <span>42-day streak • STR 38 • Demon Castle Clear</span>
+              </div>
+              <span class="soldier-status online">ACTIVE</span>
+            </li>
+            <li class="soldier-row">
+              <span class="soldier-rank rank-d">D</span>
+              <div class="soldier-meta">
+                <strong>Tank-Priya (Jaipur)</strong>
+                <span>12-day streak • AGI 29 • Cardio Specialist</span>
+              </div>
+              <span class="soldier-status online">ACTIVE</span>
+            </li>
+            <li class="soldier-row">
+              <span class="soldier-rank rank-e">E</span>
+              <div class="soldier-meta">
+                <strong>Iron-Amit (Lucknow)</strong>
+                <span>2-day streak • STR 11 • Joined recently</span>
+              </div>
+              <span class="soldier-status warning">QUEST PENDING</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING & INTERACTIVE 3D HUNTER LICENSE CARD -->
+    <section id="pricing" class="section pricing-section" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">MONETIZATION // UPI AUTOPAY READY</p>
+          <h2 id="pricing-heading">Claim Your Hunter License</h2>
+          <p class="section-sub">Start free at E-Rank. Unlock full Rank progression, Dungeon Raids, and Shadow Army for less than one scoop of whey protein.</p>
+        </div>
+
+        <!-- 3D HOLOGRAPHIC HUNTER LICENSE PREVIEW -->
+        <div class="license-showcase reveal-on-scroll">
+          <div class="license-card tilt-card" id="hunter-license-card">
+            <div class="license-shine" aria-hidden="true"></div>
+            <div class="license-top">
+              <span class="license-org">KOREAN-INDIAN HUNTERS ASSOC. // ARISE</span>
+              <span class="license-chip" aria-hidden="true"></span>
+            </div>
+            <div class="license-mid">
+              <div class="license-rank-box" id="license-rank-badge">D</div>
+              <div>
+                <div class="license-name" id="license-card-name">AARAV</div>
+                <div class="license-meta" id="license-card-meta">CLASS: SHADOW MONARCH • LV.11</div>
+              </div>
+            </div>
+            <div class="license-bottom">
+              <span>VOICE AUTH: HINGLISH-IN</span>
+              <span>ID: #SY-0099-IND</span>
+            </div>
+          </div>
+          <p class="license-caption">Hover or move cursor over your live 3D Hunter License Card — synced with your Status Window above.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card tilt-card reveal-on-scroll">
+            <h3>Awakened (Free)</h3>
+            <p class="price-tag">₹0<span>/month</span></p>
+            <p class="price-desc">Experience the System voice loop and start building your streak.</p>
+            <ul class="price-features">
+              <li>E-Rank &amp; D-Rank progression</li>
+              <li>Daily Quest voice reminders</li>
+              <li>Basic set &amp; weight voice logging</li>
+              <li>Offline basement-gym sync</li>
+            </ul>
+            <a href="#awakening" class="btn btn-outline select-plan-btn" data-plan="free">Start E-Rank Free</a>
+          </article>
+
+          <article class="price-card price-card--featured tilt-card reveal-on-scroll">
+            <div class="popular-tag">MOST POPULAR</div>
+            <h3>Hunter License</h3>
+            <p class="price-tag">₹99<span>/month</span></p>
+            <p class="price-desc">Full System access via UPI AutoPay. Unlock C-Rank through S-Rank.</p>
+            <ul class="price-features">
+              <li>Full Rank progression (E → S)</li>
+              <li>Weekly Dungeon Raids &amp; Boss Trials</li>
+              <li>Indian Nutrition Quests &amp; INT tracking</li>
+              <li>Shadow Army (up to 5 soldiers)</li>
+              <li>Real-time form &amp; injury swaps</li>
+            </ul>
+            <a href="#awakening" class="btn btn-primary slash-btn select-plan-btn" data-plan="hunter">Get Hunter License — ₹99</a>
+          </article>
+
+          <article class="price-card tilt-card reveal-on-scroll">
+            <h3>Monarch Edition</h3>
+            <p class="price-tag">₹299<span>/month</span></p>
+            <p class="price-desc">For serious lifters, gym leaders, and Guild captains.</p>
+            <ul class="price-features">
+              <li>Everything in Hunter License</li>
+              <li>Custom Quest &amp; split builder</li>
+              <li>Advanced strength periodization</li>
+              <li>Shadow Army size 10+ &amp; Guild host</li>
+            </ul>
+            <a href="#awakening" class="btn btn-outline select-plan-btn" data-plan="monarch">Choose Monarch — ₹299</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUNTER AWAKENING SIGNUP FORM -->
+    <section id="awakening" class="section signup-section" aria-labelledby="awakening-heading">
+      <div class="container signup-container">
+        <div class="system-window system-window--hud signup-window">
+          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+          <div class="window-chrome">
+            <span class="window-title">[!] SYSTEM REGISTRATION // EARLY ACCESS</span>
+            <span class="window-status">ANDROID 10+</span>
+          </div>
+
+          <div class="signup-content">
+            <div class="signup-intro">
+              <h2 id="awakening-heading">Accept the System Awakening</h2>
+              <p>Join 10,000+ Hunters on the India Android Beta waitlist. First 7 days of Hunter License free on launch.</p>
+            </div>
+
+            <form id="awakening-form" novalidate aria-labelledby="awakening-heading">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="hunter-name">Hunter Name <span aria-hidden="true">*</span></label>
+                  <span id="name-hint" class="hint">2–24 characters (your display name in the System).</span>
+                  <input
+                    type="text"
+                    id="hunter-name"
+                    name="hunter_name"
+                    required
+                    minlength="2"
+                    maxlength="24"
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    aria-describedby="name-hint"
+                    data-error="name-error"
+                  >
+                  <div id="name-error" class="error-msg">
+                    <span role="img" aria-label="Error">❌</span> Enter your Hunter name (2 to 24 characters).
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="hunter-phone">WhatsApp / Phone Number <span aria-hidden="true">*</span></label>
+                  <span id="phone-hint" class="hint">10-digit Indian mobile number for beta APK link.</span>
+                  <input
+                    type="tel"
+                    id="hunter-phone"
+                    name="phone"
+                    required
+                    inputmode="numeric"
+                    pattern="[6-9]\d{9}"
+                    maxlength="10"
+                    autocomplete="tel-national"
+                    enterkeyhint="next"
+                    aria-describedby="phone-hint"
+                    data-error="phone-error"
+                  >
+                  <div id="phone-error" class="error-msg">
+                    <span role="img" aria-label="Error">❌</span> Enter a valid 10-digit Indian mobile number starting with 6–9.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="hunter-city">City <span aria-hidden="true">*</span></label>
+                  <span id="city-hint" class="hint">e.g., Indore, Jaipur, Lucknow, Bhopal, Coimbatore.</span>
+                  <input
+                    type="text"
+                    id="hunter-city"
+                    name="city"
+                    required
+                    minlength="2"
+                    autocomplete="address-level2"
+                    enterkeyhint="next"
+                    aria-describedby="city-hint"
+                    data-error="city-error"
+                  >
+                  <div id="city-error" class="error-msg">
+                    <span role="img" aria-label="Error">❌</span> Enter your city name.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="hunter-plan">Selected License Tier</label>
+                  <span id="plan-hint" class="hint">You can change ranks or cancel UPI AutoPay anytime.</span>
+                  <select id="hunter-plan" name="plan" aria-describedby="plan-hint">
+                    <option value="free">Awakened — ₹0/month (E–D Rank)</option>
+                    <option value="hunter" selected>Hunter License — ₹99/month</option>
+                    <option value="monarch">Monarch Edition — ₹299/month</option>
+                  </select>
+                </div>
+              </div>
+
+              <fieldset class="goal-fieldset">
+                <legend>Primary Awakening Goal</legend>
+                <div class="radio-row">
+                  <label class="radio-pill">
+                    <input type="radio" name="goal" value="strength" checked>
+                    <span>Power &amp; Strength</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="goal" value="aesthetics">
+                    <span>Muscle Aesthetics</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="goal" value="fatloss">
+                    <span>Athletic Conditioning</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-full slash-btn">
+                ⚔️ Accept System Contract
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ARISE — Voice-First Gym System</strong>
+        <p>Built for Tier-2/3 India's gym culture • Hinglish Native • Android 10+ &amp; Bluetooth Earbuds</p>
+      </div>
+      <p class="footer-note">Solo Leveling inspired concept &amp; interactive System simulator. Keep your phone in your pocket.</p>
+    </div>
+  </footer>
+
+  <!-- PENALTY ZONE MODAL (Native <dialog> with closedby="any") -->
+  <dialog id="penalty-dialog" class="system-dialog system-dialog--danger" closedby="any" aria-labelledby="penalty-title">
+    <div class="dialog-chrome">
+      <span class="chrome-danger">[!] WARNING: PENALTY ZONE</span>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close Penalty Zone dialog">✕</button>
+      </form>
+    </div>
+    <h1 id="penalty-title">Daily Quest Incomplete, Hunter.</h1>
+    <p>You failed to complete your Daily Quest within the 24-hour window. The System is transporting you to the <strong>Penalty Zone</strong>.</p>
+    <ul class="penalty-effects">
+      <li>Vitality Stat reduced by <strong>-3</strong></li>
+      <li>Streak reset to <strong>0 Days</strong></li>
+      <li>Tomorrow's Daily Quest multiplied by <strong>1.5×</strong></li>
+      <li>3 consecutive skips = <strong>Rank Demotion</strong></li>
+    </ul>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="accept" class="btn btn-danger" autofocus>Accept Punishment &amp; Return</button>
+    </form>
+  </dialog>
+
+  <!-- DUNGEON RAID WORKOUT RUNNER MODAL -->
+  <dialog id="dungeon-dialog" class="system-dialog" closedby="any" aria-labelledby="dungeon-title">
+    <div class="dialog-chrome">
+      <span id="dungeon-gate-tag">D-RANK DUNGEON</span>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Exit Dungeon dialog">✕</button>
+      </form>
+    </div>
+    <h1 id="dungeon-title">Demon Castle: Chest Raid</h1>
+    <p class="dungeon-sub" id="dungeon-sub">Complete sets with the System's voice cues. Each logged set adds XP and boosts Strength.</p>
+
+    <div class="dungeon-runner">
+      <div class="runner-exercise">
+        <span class="label-mono">CURRENT EXERCISE</span>
+        <strong id="runner-ex-name">Flat Barbell Bench Press</strong>
+        <span id="runner-ex-target">Target: Set 1 of 3 • 65 kg × 8 reps</span>
+      </div>
+
+      <div class="runner-timer-box">
+        <span class="label-mono">REST TIMER</span>
+        <strong id="runner-timer">00:00</strong>
+      </div>
+    </div>
+
+    <div class="dungeon-controls">
+      <button type="button" id="log-dungeon-set-btn" class="btn btn-primary slash-btn" autofocus>
+        🎙️ "Done! Log Set (+35 XP)"
+      </button>
+      <form method="dialog">
+        <button type="submit" value="retreat" class="btn btn-outline">Retreat from Gate</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- AWAKENING CONTRACT CONFIRMATION MODAL -->
+  <dialog id="awakening-dialog" class="system-dialog" closedby="any" aria-labelledby="awakening-modal-title">
+    <div class="dialog-chrome">
+      <span>[!] SYSTEM CONTRACT ACCEPTED</span>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close confirmation dialog">✕</button>
+      </form>
+    </div>
+    <h1 id="awakening-modal-title">Welcome to the System, Hunter.</h1>
+    <p id="awakening-modal-msg">Your registration has been recorded.</p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="ok" class="btn btn-primary slash-btn" autofocus>Arise</button>
+    </form>
+  </dialog>
+</body>
+</html>
